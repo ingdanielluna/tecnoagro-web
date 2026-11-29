@@ -1,0 +1,17 @@
+# Operating system junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor settings (personal, not shared)
+.vscode/
+*.code-workspace
+
+# Raw downloads from Wix before they are optimised into site/img/
+_wix-media/
+
+# Files the Claude app saves when it sends images in chat
+Claude outputs/
+
+# Private project notes (prices, deadlines, suppliers, email setup): kept on this PC only, never published
+docs/

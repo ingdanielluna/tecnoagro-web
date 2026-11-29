@@ -1,0 +1,232 @@
+/*
+  Tecno Agro — site styles.
+
+  Identity: "Manual de Normas Gráficas" de Tecno Agro S.R.L. (project file Manual Tecno Agro.pdf).
+    - Colours: only the three brand colours plus white (and black for text):
+      verde Pantone 370 C, amarillo Pantone 012 C, marrón Pantone 504 C (manual, p. 6).
+      Lighter tints are allowed where contrast needs it ("el mismo verde en un porcentaje menor", p. 9).
+    - Type: Helvetica for text (p. 7). Euromode for headings has no web licence here, so Saira,
+      the closest free face, stands in. The logotype is never retyped: only the logo image is used.
+    - Logo: full-colour main version on white, never smaller than 15 mm (about 57 px), with a clear
+      area around it; never stretched, recoloured or redrawn (pp. 2, 11, 12, 13).
+    - Texture: fine parallel lines over white or a yellow fade (p. 10), as on the letterhead and signs.
+  Layout discipline (spacing, pill buttons, 16 px cards, flat surfaces) follows the Seed reference
+  Daniel chose; where the two disagree, the manual wins.
+*/
+
+@font-face {
+  font-family: "Saira";
+  src: url(../fonts/saira-latin-standard-normal.woff2) format("woff2");
+  font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Saira";
+  src: url(../fonts/saira-latin-standard-italic.woff2) format("woff2");
+  font-weight: 100 900; font-stretch: 50% 125%; font-style: italic; font-display: swap;
+}
+
+:root {
+  /* Brand colours (manual, p. 6) */
+  --verde: #4f8c0d;          /* Pantone 370 C  — R79 G140 B13 */
+  --amarillo: #f7d917;       /* Pantone 012 C  — R247 G217 B23 */
+  --marron: #4f1f26;         /* Pantone 504 C  — R79 G31 B38 */
+  --blanco: #ffffff;
+
+  /* Tints of the brand colours, for surfaces only */
+  --amarillo-claro: #fef8d5; /* about 18 % of the yellow */
+  --verde-claro: #eef5e7;    /* about 10 % of the green */
+
+  /* Text */
+  --texto: #262626;          /* black, softened slightly for long reading */
+  --texto-suave: #5c5c5c;
+
+  /* Type */
+  --titulos: "Saira", "Euromode", "Eurostile", Arial, sans-serif;
+  --helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Shape and layout */
+  --radio: 16px;
+  --radio-grande: 32px;
+  --pildora: 1000px;
+  --ancho: 1200px;
+  --seccion: clamp(64px, 9vw, 96px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
+body { margin: 0; font-family: var(--helvetica); font-size: 17px; line-height: 1.55; color: var(--texto); background: var(--blanco); }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--marron); outline-offset: 3px; }
+.seccion--verde :focus-visible { outline-color: var(--amarillo); }
+.contenedor { width: min(100% - 48px, var(--ancho)); margin-inline: auto; }
+h1, h2, h3, p { margin: 0; }
+
+/* Type scale. Large headings in brand green (passes contrast at this size); smaller ones in brown. */
+.display    { font-family: var(--titulos); font-weight: 600; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -0.01em; color: var(--verde); }
+.heading-lg { font-family: var(--titulos); font-weight: 600; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.005em; color: var(--verde); }
+.subheading { font-family: var(--titulos); font-weight: 600; font-size: 23px; line-height: 1.2; color: var(--marron); }
+.body       { font-size: 19px; line-height: 1.45; }
+.texto-suave { color: var(--texto-suave); }
+
+/* Buttons: pill shape. Yellow with brown text is the main action (as on the direction signs);
+   green buttons use large bold text so white on 370 C keeps enough contrast. */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 700 19px/1 var(--helvetica);
+  padding: 16px 26px;
+  border-radius: var(--pildora);
+  text-decoration: none; border: 0;
+  background: var(--amarillo); color: var(--marron);
+  transition: filter .15s, background-color .15s;
+}
+.boton:hover { filter: brightness(.95); }
+.boton--verde { background: var(--verde); color: var(--blanco); }
+.boton--contorno { background: transparent; color: var(--marron); box-shadow: inset 0 0 0 2px var(--marron); }
+.boton--contorno:hover { background: var(--amarillo-claro); filter: none; }
+.boton--blanco { background: var(--blanco); color: var(--verde); }
+
+.enlace { color: var(--marron); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--amarillo); text-underline-offset: 5px; }
+.enlace::after { content: " →"; }
+.enlace:hover { text-decoration-color: var(--marron); }
+
+.insignia { align-self: flex-start; display: inline-block; font: 700 14px/1 var(--helvetica); padding: 8px 12px; border-radius: var(--pildora); background: var(--amarillo); color: var(--marron); }
+.codigo { align-self: flex-start; display: inline-block; font: 700 12px/1.4 var(--helvetica); letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; border-radius: var(--pildora); background: var(--verde-claro); color: var(--marron); }
+
+/* Brand texture: parallel lines over a yellow fade (manual, p. 10) */
+.lineas { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; pointer-events: none;
+  background: url(../img/lineas.svg) no-repeat bottom / 100% 100%, linear-gradient(to bottom, rgba(247,217,23,0), rgba(247,217,23,.28)); }
+
+/* Promo band */
+.aviso { background: var(--amarillo); color: var(--marron); font: 700 14px/1.3 var(--helvetica); }
+.aviso .contenedor { min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 20px; text-align: center; }
+.aviso a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Header: main logo on white, at least 15 mm high */
+.cabecera { position: sticky; top: 0; z-index: 10; background: var(--blanco); box-shadow: 0 1px 0 var(--verde-claro); }
+.cabecera .contenedor { display: flex; align-items: center; gap: 28px; min-height: 92px; }
+.marca { display: flex; align-items: center; gap: 14px; text-decoration: none; padding-block: 8px; }
+.marca img { height: 68px; width: auto; }
+.marca span { font-size: 14px; color: var(--texto-suave); line-height: 1.3; max-width: 13em; }
+.menu { display: flex; gap: 26px; list-style: none; margin: 0 0 0 auto; padding: 0; font-weight: 700; color: var(--marron); }
+.menu a { text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.redes { display: flex; gap: 8px; }
+.redes a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--verde); box-shadow: inset 0 0 0 2px var(--verde-claro); }
+.redes a:hover { box-shadow: inset 0 0 0 2px var(--verde); }
+.redes svg { width: 19px; height: 19px; }
+.cabecera .boton { font-size: 17px; padding: 13px 22px; }
+
+/* Hero: white, text left, own photo right, lines and yellow fade underneath */
+.portada { position: relative; padding-block: clamp(40px, 6vw, 72px) clamp(120px, 14vw, 170px); overflow: hidden; }
+.portada-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.portada-texto { display: flex; flex-direction: column; gap: 22px; }
+.portada-texto .body { max-width: 30em; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.portada-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio-grande); }
+.volver { color: var(--marron); font-weight: 700; text-decoration: none; }
+.volver::before { content: "← "; }
+.volver:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Sections */
+.seccion { padding-block: var(--seccion); }
+.seccion--amarilla { background: var(--amarillo-claro); }
+.seccion--verde { background: var(--verde); color: var(--blanco); }
+.encabezado { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; max-width: 40em; }
+.encabezado .body { color: var(--texto-suave); }
+
+/* Product categories */
+.vitrina { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.vitrina-item { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+.vitrina-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); }
+.vitrina-item p { color: var(--texto-suave); }
+.vitrina-item .enlace { margin-top: auto; }
+
+/* Cards: white with a green outline, like the company's signs (manual, p. 21) */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.tarjeta { background: var(--blanco); border: 2px solid var(--verde); border-radius: var(--radio); padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+.tarjeta p { color: var(--texto-suave); }
+.marca-logo { height: 104px; display: grid; place-items: center; padding: 12px; margin-bottom: 4px; }
+.marca-logo img { max-height: 72px; width: auto; max-width: 80%; }
+
+/* About */
+.nosotros { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.nosotros-texto { display: flex; flex-direction: column; gap: 16px; }
+.nosotros img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio-grande); }
+.vision { margin-top: 6px; padding: 24px; border-radius: var(--radio); background: var(--amarillo-claro); display: flex; flex-direction: column; gap: 8px; }
+
+/* Contact on green: every text 19 px bold or larger so white on 370 C stays legible */
+.contacto { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.contacto-texto { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.contacto .heading-lg { color: var(--blanco); }
+.contacto-texto p { font-size: 24px; line-height: 1.35; }
+.contacto-datos { list-style: none; margin: 0; padding: 0; }
+.contacto-datos li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 18px 0; border-bottom: 2px solid rgba(255, 255, 255, .35); font: 700 21px/1.35 var(--helvetica); }
+.contacto-datos li:first-child { border-top: 2px solid rgba(255, 255, 255, .35); }
+.contacto-datos span { color: var(--amarillo); }
+.contacto-datos a { text-decoration: none; }
+.contacto-datos a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Inner pages: product groups and cards */
+.grupo { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding-block: 48px; border-top: 2px solid var(--verde-claro); }
+.grupo:first-child { border-top: 0; padding-top: 0; }
+.grupo-texto { display: flex; flex-direction: column; gap: 8px; }
+.grupo-texto .subheading { color: var(--verde); font-size: 28px; }
+.grupo-texto p { color: var(--texto-suave); }
+.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+.ficha { background: var(--blanco); border: 2px solid var(--verde); border-radius: var(--radio); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.ficha p { color: var(--texto-suave); }
+.garantias { margin: 4px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.garantias div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--verde-claro); }
+.garantias dt { flex: 1 1 auto; min-width: 0; color: var(--texto-suave); }
+.garantias dd { margin: 0; text-align: right; white-space: nowrap; font-weight: 700; color: var(--marron); }
+.ficha-pie { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; color: var(--texto-suave); }
+.ficha-pie .enlace { white-space: nowrap; font-size: 17px; }
+
+.ayuda { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: var(--amarillo-claro); border-radius: var(--radio-grande); padding: clamp(32px, 5vw, 56px); }
+.ayuda > div { display: flex; flex-direction: column; gap: 14px; max-width: 36em; }
+
+.servicios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.servicio { background: var(--blanco); border: 2px solid var(--verde); border-radius: var(--radio); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.servicio p { color: var(--texto-suave); }
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.galeria figure { margin: 0; }
+.galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); }
+.galeria figcaption { margin-top: 8px; font-size: 15px; color: var(--texto-suave); }
+
+/* Footer: white with the lines and yellow fade, like the letterhead (manual, pp. 14–16) */
+.pie { position: relative; padding-block: 64px 150px; border-top: 2px solid var(--verde-claro); overflow: hidden; }
+.pie .contenedor { position: relative; z-index: 1; }
+.pie-columnas { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.pie h2 { font: 700 16px/1.3 var(--helvetica); color: var(--verde); margin-bottom: 14px; }
+.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--texto); font-size: 16px; }
+.pie a { text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pie-marca { display: flex; flex-direction: column; gap: 14px; max-width: 22rem; font-size: 16px; color: var(--texto-suave); }
+.pie-marca img { height: 88px; width: auto; align-self: flex-start; }
+.pie-marca strong { color: var(--marron); }
+.pie-legal { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; font-size: 14px; color: var(--texto-suave); }
+.pie .lineas { height: 160px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .menu, .redes { display: none; }
+  .vitrina { grid-template-columns: 1fr 1fr; }
+  .grupo { grid-template-columns: 1fr; gap: 24px; }
+  .servicios { grid-template-columns: 1fr 1fr; }
+  .pie-columnas { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .marca span, .aviso .opcional { display: none; }
+  .marca img { height: 60px; }
+  .cabecera .contenedor { min-height: 80px; }
+  .portada-grid, .nosotros, .contacto { grid-template-columns: 1fr; }
+  .portada-foto { order: -1; }
+  .vitrina, .servicios, .galeria, .pie-columnas { grid-template-columns: 1fr; }
+  .contacto-datos li { grid-template-columns: 1fr; gap: 2px; }
+  .boton { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
