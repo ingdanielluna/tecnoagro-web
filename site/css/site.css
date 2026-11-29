@@ -94,6 +94,12 @@ h1, h2, h3, p { margin: 0; }
 .lineas { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; pointer-events: none;
   background: url(../img/lineas.svg) no-repeat bottom / 100% 100%, linear-gradient(to bottom, rgba(247,217,23,0), rgba(247,217,23,.28)); }
 
+/* The site's one deliberate motion (Daniel, 29 Nov 2026): on the home page the brand lines and the
+   yellow fade sweep in once from the left as the page loads, easing out. CSS only; shown still when
+   the visitor's device asks for reduced motion (see the end of this file). */
+@keyframes lineas-entrada { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.portada--inicio .lineas { animation: lineas-entrada 1.2s cubic-bezier(.16, 1, .3, 1) .15s both; }
+
 /* Icons: one hidden sprite per page; glyphs take the text color */
 .iconos { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icono { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
@@ -188,6 +194,28 @@ h1, h2, h3, p { margin: 0; }
 .contacto-redes a { display: inline-flex; align-items: center; gap: 10px; }
 .contacto-redes .icono { width: 22px; height: 22px; vertical-align: 0; }
 
+/* Office map in Contacto. A self-hosted drawing from OpenStreetMap data (img/mapa-oficina.svg), not
+   Google's embedded map, so the page loads no third-party script or cookies. The image centre is the
+   office, so the pin sits at 50 % / 50 %. The map opens the Google listing; "Cómo llegar" opens Google
+   Maps directions (the Maps app on phones). Text in the white card is dark, so the 19 px rule for
+   white on green does not apply inside it. OpenStreetMap's licence requires the credit line. */
+.mapa { align-self: stretch; margin: 14px 0 0; background: var(--blanco); color: var(--texto); border-radius: var(--radio); overflow: hidden; }
+.mapa :focus-visible { outline-color: var(--marron); }
+.mapa-imagen { position: relative; display: block; }
+.mapa-imagen:focus-visible { outline-offset: -4px; }
+.mapa-imagen img { width: 100%; aspect-ratio: 8 / 5; }
+.mapa-pin { position: absolute; left: 50%; top: 50%; width: 40px; height: 52px; transform: translate(-50%, -100%); }
+.mapa-pin path { fill: var(--verde); stroke: var(--blanco); stroke-width: 3; }
+.mapa-pin circle { fill: var(--amarillo); }
+/* Placed beside the drawn road: at 22 % of the height the road is at about 44 % of the width. */
+.mapa-ruta { position: absolute; right: 58%; top: 22%; transform: translateY(-50%); padding: 5px 10px; border-radius: var(--pildora); background: var(--marron); color: var(--blanco); font: 700 14px/1 var(--helvetica); white-space: nowrap; }
+.mapa-pie { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 16px; padding: 16px 18px; }
+.mapa-pie p { font-size: 16px; line-height: 1.4; }
+.mapa-pie strong { color: var(--marron); }
+.mapa-pie .boton { font-size: 17px; padding: 12px 20px; }
+.mapa-pie small { grid-column: 1 / -1; font-size: 13px; color: var(--texto-suave); }
+.mapa-pie small a { text-decoration: underline; }
+
 /* Inner pages: product groups and cards */
 .grupo { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding-block: 48px; border-top: 2px solid var(--verde-claro); }
 .grupo:first-child { border-top: 0; padding-top: 0; }
@@ -252,8 +280,12 @@ h1, h2, h3, p { margin: 0; }
   .vitrina, .servicios, .galeria, .pie-columnas, .videos { grid-template-columns: 1fr; }
   .contacto-datos li { grid-template-columns: 1fr; gap: 2px; }
   .boton { font-size: 18px; }
+  .boton--verde { font-size: 19px; } /* white on green stays at 19 px bold or larger (manual) */
+  .mapa-pie { grid-template-columns: 1fr; }
+  .mapa-pie .boton { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .portada--inicio .lineas { animation: none; }
   .video:hover .video-foto img { transform: none; }
 }
