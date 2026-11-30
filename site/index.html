@@ -7,7 +7,10 @@
   Videos are cards that open the reel on Instagram: no embed, so no Instagram script or cookies here.
   The office map in Contacto is a self-hosted drawing (img/mapa-oficina.svg) that links to the Google
   listing and to directions: no Google embed, so no Google script or cookies here either.
-  Writes nothing: static page, no forms, no script.
+  The hero plays a short self-hosted video loop (video/portada-cosecha-*.mp4) over the still photo; phones get
+  the smaller file, and visitors who ask for reduced motion get only the photo. Its pause button is the site's
+  only script (js/video-portada.js, approved by Daniel on 29 Nov 2026).
+  Writes nothing: static page, no forms.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +19,7 @@
 <link rel="icon" href="img/logo-tecnoagro.png">
 <link rel="preload" href="fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2026-11-29b">
+<link rel="stylesheet" href="css/site.css?v=2026-11-29c">
 </head>
 <body>
 
@@ -61,11 +64,20 @@
 </header>
 
 <main>
-  <!-- Hero: full-width harvest photo (frame from Tecno Agro's drone video MAIZ RECORTADO 5) with the
-       headline over a brown shade, as on the Seed reference. The header above stays white so the logo
-       sits on white (manual). The brand lines sit in the band right under the photo. -->
+  <!-- Hero: a 10 s loop of the drone video MAIZ RECORTADO 5 (its first frame is the still photo underneath)
+       with the headline over a brown shade, as on the Seed reference. The header above stays white so the
+       logo sits on white (manual). The brand lines sit in the band right under the hero. The <source> media
+       rules keep the video away from reduced-motion visitors, who get the photo only. -->
   <section class="portada-inicio">
     <img class="portada-inicio-foto" src="img/portada-cosecha.jpg" srcset="img/portada-cosecha-960.jpg 960w, img/portada-cosecha.jpg 1920w" sizes="100vw" alt="Cosechadora descargando maíz en el carro tolva, vista desde un dron" width="1920" height="1080" fetchpriority="high">
+    <video class="portada-inicio-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="video/portada-cosecha-960.mp4" type="video/mp4" media="(max-width: 720px) and (prefers-reduced-motion: no-preference)">
+      <source src="video/portada-cosecha-1280.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+    <button class="video-pausa" type="button" aria-pressed="false" aria-label="Pausar el video" hidden>
+      <svg class="video-pausa-pausar" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="video-pausa-reproducir" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+    </button>
     <div class="contenedor portada-inicio-texto">
       <span class="insignia">Desde 1989</span>
       <h1 class="display">Buscando la sustentabilidad en el campo.</h1>
@@ -397,5 +409,6 @@
   <div class="lineas" aria-hidden="true"></div>
 </footer>
 
+<script src="js/video-portada.js" defer></script>
 </body>
 </html>
