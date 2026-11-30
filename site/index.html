@@ -19,7 +19,7 @@
 <link rel="icon" href="img/logo-tecnoagro.png">
 <link rel="preload" href="fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2026-11-29c">
+<link rel="stylesheet" href="css/site.css?v=2026-11-29d">
 </head>
 <body>
 
@@ -79,7 +79,6 @@
       <svg class="video-pausa-reproducir" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
     </button>
     <div class="contenedor portada-inicio-texto">
-      <span class="insignia">Desde 1989</span>
       <h1 class="display">Buscando la sustentabilidad en el campo.</h1>
       <p class="body">Insumos agrícolas, asesoramiento técnico y agricultura de precisión para el productor paraguayo.</p>
       <div class="acciones">
@@ -88,7 +87,30 @@
       </div>
     </div>
   </section>
-  <div class="franja franja--inicio" aria-hidden="true"><div class="lineas"></div></div>
+  <!-- The band under the hero: the hero fades into it (no white seam), it carries the brand lines and their
+       one-time sweep, and the trajectory seal sits on the seam. The seal is drawn here in Helvetica (TeX Gyre
+       Heros) and brand colours, round like the logo but not a copy of it.
+       UPDATE EVERY JULY: the company was founded in July 1989, so the "37" below (and its aria-label, and the
+       2026 step of "Nuestra trayectoria" further down) must go up by one each July. 37 is right until July 2027. -->
+  <div class="franja franja--inicio">
+    <div class="lineas" aria-hidden="true"></div>
+    <div class="contenedor franja-sello">
+      <svg class="sello" viewBox="0 0 220 220" role="img" aria-label="37 años acompañando al productor, desde 1989">
+        <defs>
+          <path id="sello-arriba" d="M30 110a80 80 0 0 1 160 0"/>
+          <path id="sello-abajo" d="M18 110a92 92 0 0 0 184 0"/>
+        </defs>
+        <circle class="sello-borde" cx="110" cy="110" r="106"/>
+        <circle class="sello-centro" cx="110" cy="110" r="64"/>
+        <circle class="sello-punto" cx="23" cy="110" r="3"/>
+        <circle class="sello-punto" cx="197" cy="110" r="3"/>
+        <text class="sello-arco" font-size="13" letter-spacing="1"><textPath href="#sello-arriba" startOffset="50%" text-anchor="middle">ACOMPAÑANDO AL PRODUCTOR</textPath></text>
+        <text class="sello-arco" font-size="17" letter-spacing="3"><textPath href="#sello-abajo" startOffset="50%" text-anchor="middle">DESDE 1989</textPath></text>
+        <text class="sello-numero" x="110" y="121" text-anchor="middle" font-size="66">37</text>
+        <text class="sello-anios" x="110" y="146" text-anchor="middle" font-size="15" letter-spacing="3">AÑOS</text>
+      </svg>
+    </div>
+  </div>
 
   <section class="seccion seccion--verde" id="productos">
     <div class="contenedor">
@@ -284,6 +306,18 @@
         </div>
       </div>
       <img src="img/nosotros-camion.jpg" alt="Camión de Tecno Agro cargando bajo los eucaliptos" width="1400" height="1050" loading="lazy">
+    </div>
+    <!-- Milestones from the company's own history (project doc "Company History and Background"). The 2026 step
+         and its "37 años" go up by one each July, with the seal at the top of the page. -->
+    <div class="contenedor">
+      <h3 class="subheading trayectoria-titulo">Nuestra trayectoria</h3>
+      <ol class="trayectoria">
+        <li><span class="trayectoria-anio">1989</span><p>Nace Tecno Agro, una empresa familiar al servicio del productor.</p></li>
+        <li><span class="trayectoria-anio">2008</span><p>Registramos nuestro primer producto y empezamos a trabajar con Minera Santa Rita.</p></li>
+        <li><span class="trayectoria-anio">2013</span><p>Sumamos el yeso agrícola a nuestra oferta.</p></li>
+        <li><span class="trayectoria-anio">2017</span><p>Ya contamos con unos diez productos registrados.</p></li>
+        <li class="trayectoria-hoy"><span class="trayectoria-anio">2026</span><p><strong>37 años</strong> acompañando al productor paraguayo.</p></li>
+      </ol>
     </div>
   </section>
 

@@ -141,21 +141,35 @@ h1, h2, h3, p { margin: 0; }
 .portada-inicio-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
 /* The video loop sits over the still photo (same first frame), so there is no jump when it starts. */
 .portada-inicio-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-/* Pause button (js/video-portada.js): white disc with a brown glyph, bottom right, above the shade. */
-.video-pausa { position: absolute; right: 24px; bottom: 24px; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--marron); cursor: pointer; }
+/* Pause button (js/video-portada.js): white disc with a brown glyph, top right, clear of the seal and the fade. */
+.video-pausa { position: absolute; right: 24px; top: 24px; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--marron); cursor: pointer; }
 .video-pausa[hidden] { display: none; }
 .video-pausa:hover { background: var(--blanco); }
 .video-pausa:focus-visible { outline-color: var(--amarillo); }
 .video-pausa svg { width: 22px; height: 22px; fill: currentColor; }
 .video-pausa-reproducir, .video-pausa[aria-pressed="true"] .video-pausa-pausar { display: none; }
 .video-pausa[aria-pressed="true"] .video-pausa-reproducir { display: block; margin-left: 3px; }
-.portada-inicio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(79, 31, 38, .86) 0%, rgba(79, 31, 38, .62) 42%, rgba(79, 31, 38, 0) 78%); }
-.portada-inicio-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-block: 72px; color: var(--blanco); }
+/* Two layers: on top, a fade into the cream of the band below (no white seam under the video);
+   underneath, the brown shade behind the text. */
+.portada-inicio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(254, 248, 213, 0) 74%, var(--amarillo-claro) 100%), linear-gradient(90deg, rgba(79, 31, 38, .86) 0%, rgba(79, 31, 38, .62) 42%, rgba(79, 31, 38, 0) 78%); }
+.portada-inicio-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-block: 72px 150px; color: var(--blanco); }
 .portada-inicio-texto .display { color: var(--blanco); font-size: clamp(40px, 5.6vw, 68px); max-width: 11em; }
 .portada-inicio-texto .body { font-size: 21px; max-width: 28em; }
 /* White band under the photo carrying the brand lines and yellow fade (manual, p. 10). */
-.franja { position: relative; height: clamp(80px, 9vw, 130px); overflow: hidden; }
+.franja { position: relative; height: clamp(80px, 9vw, 130px); }
 .franja .lineas { height: 100%; }
+/* Home: the band continues the cream the hero fades into, and sits above the hero so the seal can cross the seam. */
+.franja--inicio { z-index: 2; background: var(--amarillo-claro); }
+.franja-sello { position: relative; }
+
+/* Trajectory seal: round like the brand mark, but drawn with type only, in Helvetica and brand colours.
+   It sits on the seam between the hero and the band, tilted like a stamp. The number changes every July. */
+.sello { position: absolute; right: 0; top: 0; width: clamp(124px, 15vw, 200px); height: auto; transform: translateY(-58%) rotate(-8deg); }
+.sello text { font-family: var(--titulos); font-weight: 700; fill: var(--marron); }
+.sello-borde { fill: var(--blanco); stroke: var(--verde); stroke-width: 4; }
+.sello-centro { fill: var(--amarillo); }
+.sello-punto { fill: var(--verde); }
+.sello-numero { letter-spacing: -2px; }
 .encabezado--centro { align-items: center; text-align: center; margin-inline: auto; }
 /* On green, white text only at 19 px bold or larger (manual). */
 .seccion--verde .encabezado .heading-lg { color: var(--blanco); }
@@ -208,6 +222,17 @@ h1, h2, h3, p { margin: 0; }
 .nosotros { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .nosotros-texto { display: flex; flex-direction: column; gap: 16px; }
 .nosotros img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio-grande); }
+/* "Nuestra trayectoria": the years on a green line, the present step marked in yellow. */
+.trayectoria-titulo { margin: clamp(48px, 6vw, 72px) 0 28px; color: var(--verde); font-size: 28px; }
+.trayectoria { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.trayectoria::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--verde); }
+.trayectoria li { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 38px; }
+.trayectoria li::before { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--blanco); box-shadow: inset 0 0 0 4px var(--verde); }
+.trayectoria-anio { font: 700 clamp(32px, 3.4vw, 44px)/1 var(--titulos); letter-spacing: -0.01em; color: var(--verde); }
+.trayectoria p { font-size: 16px; color: var(--texto-suave); }
+.trayectoria p strong { color: var(--marron); }
+.trayectoria .trayectoria-hoy::before { background: var(--amarillo); box-shadow: inset 0 0 0 4px var(--marron); }
+.trayectoria .trayectoria-hoy .trayectoria-anio { color: var(--marron); }
 .vision { margin-top: 6px; padding: 24px; border-radius: var(--radio); background: var(--amarillo-claro); display: flex; flex-direction: column; gap: 8px; }
 
 /* Videos: poster cards that open the reel on Instagram */
@@ -339,8 +364,11 @@ h1, h2, h3, p { margin: 0; }
   .destacado .subheading { font-size: 17px; }
   .marcas li { flex-basis: 100%; }
   .portada-inicio { align-items: end; min-height: 560px; }
-  .portada-inicio::after { background: linear-gradient(0deg, rgba(79, 31, 38, .9) 0%, rgba(79, 31, 38, .7) 50%, rgba(79, 31, 38, .15) 100%); }
-  .portada-inicio-texto { padding-block: 48px 40px; gap: 18px; }
+  .portada-inicio::after { background: linear-gradient(180deg, rgba(254, 248, 213, 0) 84%, var(--amarillo-claro) 100%), linear-gradient(0deg, rgba(79, 31, 38, .92) 0%, rgba(79, 31, 38, .78) 45%, rgba(79, 31, 38, .15) 100%); }
+  .portada-inicio-texto { padding-block: 48px 110px; gap: 18px; }
+  .trayectoria { grid-template-columns: 1fr; gap: 22px; }
+  .trayectoria::before { left: 9px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+  .trayectoria li { padding: 0 0 0 40px; }
   .portada-inicio-texto .body { font-size: 19px; }
   .contacto-datos li { grid-template-columns: 1fr; gap: 2px; }
   .boton { font-size: 18px; }
