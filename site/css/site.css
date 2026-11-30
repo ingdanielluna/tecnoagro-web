@@ -127,6 +127,18 @@ h1, h2, h3, p { margin: 0; }
 .redes .icono { width: 20px; height: 20px; }
 .cabecera .boton { font-size: 17px; padding: 13px 22px; }
 
+/* Phone and tablet menu: a <details> that opens a full-width panel under the sticky header (the header is its
+   containing block). Hidden on wide screens, where the full menu shows. js/menu.js closes it after a link tap. */
+.menu-movil { display: none; }
+.menu-movil summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: var(--pildora); box-shadow: inset 0 0 0 2px var(--marron); color: var(--marron); font: 700 17px/1 var(--helvetica); list-style: none; cursor: pointer; user-select: none; }
+.menu-movil summary::-webkit-details-marker { display: none; }
+.menu-movil summary svg { width: 20px; height: 20px; fill: currentColor; }
+.menu-movil[open] summary { background: var(--marron); color: var(--blanco); }
+.menu-movil-panel { position: absolute; top: 100%; left: 0; right: 0; padding: 4px 24px 24px; background: var(--blanco); border-bottom: 3px solid var(--verde); }
+.menu-movil-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-movil-panel li a { display: block; padding: 15px 0; border-bottom: 1px solid var(--verde-claro); font: 700 20px/1.2 var(--helvetica); color: var(--marron); text-decoration: none; }
+.menu-movil-redes { margin-top: 18px; }
+
 /* Hero: white, text left, own photo right, lines and yellow fade underneath */
 .portada { position: relative; padding-block: clamp(40px, 6vw, 72px) clamp(120px, 14vw, 170px); overflow: hidden; }
 .portada-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -343,6 +355,9 @@ h1, h2, h3, p { margin: 0; }
 /* Responsive */
 @media (max-width: 1024px) {
   .menu, .redes { display: none; }
+  .menu-movil { display: block; }
+  .cabecera .contenedor { gap: 12px; }
+  .cabecera .boton { margin-left: auto; }
   .categorias { grid-template-columns: 1fr 1fr; }
   .destacados { grid-template-columns: repeat(3, 1fr); }
   .marcas li { flex-basis: calc((100% - 20px) / 2); }
@@ -356,6 +371,10 @@ h1, h2, h3, p { margin: 0; }
   .marca span, .aviso .opcional { display: none; }
   .marca img { height: 60px; }
   .cabecera .contenedor { min-height: 80px; }
+  /* Phones: WhatsApp as a round icon (the hero below carries the full "Escribinos por WhatsApp"). */
+  .cabecera .boton { width: 48px; height: 48px; padding: 0; }
+  .cabecera .boton .boton-texto { display: none; }
+  .cabecera .boton .icono { width: 24px; height: 24px; margin: 0; }
   .portada-grid, .nosotros, .contacto { grid-template-columns: 1fr; }
   .portada-foto { order: -1; }
   .categorias, .servicios, .galeria, .pie-columnas, .videos { grid-template-columns: 1fr; }
