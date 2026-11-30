@@ -79,8 +79,11 @@ h1, h2, h3, p { margin: 0; }
 .boton:hover { filter: brightness(.95); }
 .boton .icono { width: 21px; height: 21px; flex: none; margin-left: -4px; }
 .boton--verde { background: var(--verde); color: var(--blanco); }
-.boton--contorno { background: transparent; color: var(--marron); box-shadow: inset 0 0 0 2px var(--marron); }
-.boton--contorno:hover { background: var(--amarillo-claro); filter: none; }
+/* White outline, only over the dark shade of the home photo. */
+.boton--claro { background: transparent; color: var(--blanco); box-shadow: inset 0 0 0 2px var(--blanco); }
+.boton--claro:hover { background: rgba(255, 255, 255, .15); filter: none; }
+/* Smaller pill inside cards; always yellow with brown text, so the 19 px rule for white on green does not apply. */
+.boton--chico { font-size: 16px; padding: 11px 20px; }
 .boton--blanco { background: var(--blanco); color: var(--verde); }
 
 .enlace { color: var(--marron); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--amarillo); text-underline-offset: 5px; }
@@ -95,10 +98,10 @@ h1, h2, h3, p { margin: 0; }
   background: url(../img/lineas.svg) no-repeat bottom / 100% 100%, linear-gradient(to bottom, rgba(247,217,23,0), rgba(247,217,23,.28)); }
 
 /* The site's one deliberate motion (Daniel, 29 Nov 2026): on the home page the brand lines and the
-   yellow fade sweep in once from the left as the page loads, easing out. CSS only; shown still when
-   the visitor's device asks for reduced motion (see the end of this file). */
+   yellow fade in the band under the photo sweep in once from the left as the page loads, easing out.
+   CSS only; shown still when the visitor's device asks for reduced motion (see the end of this file). */
 @keyframes lineas-entrada { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.portada--inicio .lineas { animation: lineas-entrada 1.2s cubic-bezier(.16, 1, .3, 1) .15s both; }
+.franja--inicio .lineas { animation: lineas-entrada 1.2s cubic-bezier(.16, 1, .3, 1) .15s both; }
 
 /* Icons: one hidden sprite per page; glyphs take the text color */
 .iconos { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -131,6 +134,22 @@ h1, h2, h3, p { margin: 0; }
 .portada-texto .body { max-width: 30em; }
 .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .portada-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio-grande); }
+/* Home hero: full-width photo with the text over a brown shade, as on the Seed reference. The shade is
+   brand brown 504 C, strongest behind the text, so white text keeps its contrast over any part of
+   the photo. On phones the shade comes up from the bottom, where the text sits. */
+.portada-inicio { position: relative; display: grid; align-items: center; min-height: clamp(520px, 78vh, 760px); overflow: hidden; background: var(--marron); }
+.portada-inicio-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
+.portada-inicio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(79, 31, 38, .86) 0%, rgba(79, 31, 38, .62) 42%, rgba(79, 31, 38, 0) 78%); }
+.portada-inicio-texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-block: 72px; color: var(--blanco); }
+.portada-inicio-texto .display { color: var(--blanco); font-size: clamp(40px, 5.6vw, 68px); max-width: 11em; }
+.portada-inicio-texto .body { font-size: 21px; max-width: 28em; }
+/* White band under the photo carrying the brand lines and yellow fade (manual, p. 10). */
+.franja { position: relative; height: clamp(80px, 9vw, 130px); overflow: hidden; }
+.franja .lineas { height: 100%; }
+.encabezado--centro { align-items: center; text-align: center; margin-inline: auto; }
+/* On green, white text only at 19 px bold or larger (manual). */
+.seccion--verde .encabezado .heading-lg { color: var(--blanco); }
+.seccion--verde .encabezado p { font: 700 21px/1.35 var(--helvetica); }
 .volver { color: var(--marron); font-weight: 700; text-decoration: none; }
 .volver::before { content: "← "; }
 .volver:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -142,18 +161,37 @@ h1, h2, h3, p { margin: 0; }
 .encabezado { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; max-width: 40em; }
 .encabezado .body { color: var(--texto-suave); }
 
-/* Product categories */
-.vitrina { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.vitrina-item { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
-.vitrina-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); }
-.vitrina-item p { color: var(--texto-suave); }
-.vitrina-item .enlace { margin-top: auto; }
+/* Product categories: four equal white cards on the green band, text centred, like Seed's product cards. */
+.categorias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.categorias > li { min-width: 0; }
+.categoria { display: flex; flex-direction: column; height: 100%; background: var(--blanco); color: var(--texto); border-radius: var(--radio); overflow: hidden; text-decoration: none; }
+.categoria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.categoria-texto { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 18px 24px; text-align: center; }
+.categoria-texto .codigo { align-self: center; }
+.categoria .boton { margin-top: auto; }
+.categoria:hover .boton { filter: brightness(.95); }
+.seccion--verde .categoria:focus-visible { outline-color: var(--amarillo); }
+
+/* Featured products: the real packshots, square tiles, centred captions. */
+.destacados { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.destacado { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-decoration: none; }
+.destacado img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio); margin-bottom: 6px; }
+.destacado .codigo { align-self: center; }
+.destacado .subheading { font-size: 19px; }
+.destacado:hover .subheading { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 
 /* Cards: white with a green outline, like the company's signs (manual, p. 21) */
-.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+/* Brands: equal cards in rows that wrap and stay centred, so seven cards read 4 + 3, not 4 + 3 hanging left.
+   Each card opens our own products of that brand. */
+.marcas { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.marcas li { flex: 0 1 calc((100% - 60px) / 4); min-width: 240px; }
+.tarjeta--marca { height: 100%; align-items: center; text-align: center; text-decoration: none; color: var(--texto); }
+.tarjeta--marca .codigo { align-self: center; }
+.tarjeta--marca .enlace { margin-top: auto; padding-top: 6px; }
+.tarjeta--marca:hover { background: var(--amarillo-claro); }
 .tarjeta { background: var(--blanco); border: 2px solid var(--verde); border-radius: var(--radio); padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 10px; }
 .tarjeta p { color: var(--texto-suave); }
-.marca-logo { height: 104px; display: grid; place-items: center; padding: 12px; margin-bottom: 4px; }
+.marca-logo { height: 104px; width: 100%; display: grid; place-items: center; padding: 12px; margin-bottom: 4px; }
 .marca-logo img { max-height: 72px; width: auto; max-width: 80%; }
 
 /* About */
@@ -175,6 +213,7 @@ h1, h2, h3, p { margin: 0; }
 .video-texto { color: var(--texto-suave); }
 .video .enlace { margin-top: auto; padding-top: 4px; align-self: flex-start; }
 .instagram-mas { display: inline-flex; align-items: center; gap: 10px; margin-top: 36px; font-weight: 700; color: var(--marron); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--amarillo); text-underline-offset: 5px; }
+.centro { text-align: center; }
 .instagram-mas .icono { width: 22px; height: 22px; color: var(--verde); }
 .instagram-mas:hover { text-decoration-color: var(--marron); }
 
@@ -225,6 +264,11 @@ h1, h2, h3, p { margin: 0; }
 .fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
 .ficha { background: var(--blanco); border: 2px solid var(--verde); border-radius: var(--radio); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; }
 .ficha p { color: var(--texto-suave); }
+.ficha-foto { margin: -4px -4px 6px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--blanco); }
+.ficha-foto img { width: 100%; height: 100%; object-fit: cover; }
+/* No product photo yet: the brand logo, centred on white with room around it (manual: clear area). */
+.ficha-foto--logo { display: grid; place-items: center; border: 1px solid var(--verde-claro); }
+.ficha-foto--logo img { width: auto; height: auto; max-width: 55%; max-height: 45%; object-fit: contain; }
 .garantias { margin: 4px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
 .garantias div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--verde-claro); }
 .garantias dt { flex: 1 1 auto; min-width: 0; color: var(--texto-suave); }
@@ -264,7 +308,9 @@ h1, h2, h3, p { margin: 0; }
 /* Responsive */
 @media (max-width: 1024px) {
   .menu, .redes { display: none; }
-  .vitrina { grid-template-columns: 1fr 1fr; }
+  .categorias { grid-template-columns: 1fr 1fr; }
+  .destacados { grid-template-columns: repeat(3, 1fr); }
+  .marcas li { flex-basis: calc((100% - 20px) / 2); }
   .videos { grid-template-columns: 1fr 1fr; }
   .grupo { grid-template-columns: 1fr; gap: 24px; }
   .servicios { grid-template-columns: 1fr 1fr; }
@@ -277,7 +323,15 @@ h1, h2, h3, p { margin: 0; }
   .cabecera .contenedor { min-height: 80px; }
   .portada-grid, .nosotros, .contacto { grid-template-columns: 1fr; }
   .portada-foto { order: -1; }
-  .vitrina, .servicios, .galeria, .pie-columnas, .videos { grid-template-columns: 1fr; }
+  .categorias, .servicios, .galeria, .pie-columnas, .videos { grid-template-columns: 1fr; }
+  .categoria img { aspect-ratio: 16 / 9; }
+  .destacados { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .destacado .subheading { font-size: 17px; }
+  .marcas li { flex-basis: 100%; }
+  .portada-inicio { align-items: end; min-height: 560px; }
+  .portada-inicio::after { background: linear-gradient(0deg, rgba(79, 31, 38, .9) 0%, rgba(79, 31, 38, .7) 50%, rgba(79, 31, 38, .15) 100%); }
+  .portada-inicio-texto { padding-block: 48px 40px; gap: 18px; }
+  .portada-inicio-texto .body { font-size: 19px; }
   .contacto-datos li { grid-template-columns: 1fr; gap: 2px; }
   .boton { font-size: 18px; }
   .boton--verde { font-size: 19px; } /* white on green stays at 19 px bold or larger (manual) */
@@ -286,6 +340,6 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .portada--inicio .lineas { animation: none; }
+  .franja--inicio .lineas { animation: none; }
   .video:hover .video-foto img { transform: none; }
 }

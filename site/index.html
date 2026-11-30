@@ -16,7 +16,7 @@
 <link rel="icon" href="img/logo-tecnoagro.png">
 <link rel="preload" href="fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2026-11-29b">
 </head>
 <body>
 
@@ -61,111 +61,201 @@
 </header>
 
 <main>
-  <section class="portada portada--inicio">
-    <div class="contenedor portada-grid">
-      <div class="portada-texto">
-        <span class="insignia">Desde 1989</span>
-        <h1 class="display">Buscando la sustentabilidad en el campo.</h1>
-        <p class="body texto-suave">Insumos agrícolas, asesoramiento técnico y agricultura de precisión para el productor paraguayo.</p>
-        <div class="acciones">
-          <a class="boton" href="https://wa.me/595985386211"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribinos por WhatsApp</a>
-          <a class="boton boton--contorno" href="#productos">Ver productos</a>
-        </div>
-      </div>
-      <div class="portada-foto">
-        <img src="img/portada-campo.jpg" alt="Camión en un lote cosechado, con la cortina de eucaliptos al fondo" width="1800" height="1013">
+  <!-- Hero: full-width harvest photo (frame from Tecno Agro's drone video MAIZ RECORTADO 5) with the
+       headline over a brown shade, as on the Seed reference. The header above stays white so the logo
+       sits on white (manual). The brand lines sit in the band right under the photo. -->
+  <section class="portada-inicio">
+    <img class="portada-inicio-foto" src="img/portada-cosecha.jpg" srcset="img/portada-cosecha-960.jpg 960w, img/portada-cosecha.jpg 1920w" sizes="100vw" alt="Cosechadora descargando maíz en el carro tolva, vista desde un dron" width="1920" height="1080" fetchpriority="high">
+    <div class="contenedor portada-inicio-texto">
+      <span class="insignia">Desde 1989</span>
+      <h1 class="display">Buscando la sustentabilidad en el campo.</h1>
+      <p class="body">Insumos agrícolas, asesoramiento técnico y agricultura de precisión para el productor paraguayo.</p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/595985386211"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribinos por WhatsApp</a>
+        <a class="boton boton--claro" href="#productos">Ver productos</a>
       </div>
     </div>
-    <div class="lineas" aria-hidden="true"></div>
+  </section>
+  <div class="franja franja--inicio" aria-hidden="true"><div class="lineas"></div></div>
+
+  <section class="seccion seccion--verde" id="productos">
+    <div class="contenedor">
+      <div class="encabezado encabezado--centro">
+        <h2 class="heading-lg">Productos</h2>
+        <p>Garantía de calidad para cada etapa del cultivo.</p>
+      </div>
+      <ul class="categorias">
+        <li>
+          <a class="categoria" href="fertilizantes-de-base.html">
+            <img src="img/fertilizantes-base.jpg" alt="" width="900" height="675" loading="lazy">
+            <span class="categoria-texto">
+              <span class="codigo">8 productos</span>
+              <span class="subheading">Fertilizantes de base</span>
+              <span class="texto-suave">Boratos, yeso agrícola, magnesio y mezclas a medida.</span>
+              <span class="boton boton--chico">Ver productos</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="categoria" href="fertilizantes-foliares.html">
+            <img src="img/fertilizantes-foliares.jpg" alt="" width="900" height="675" loading="lazy">
+            <span class="categoria-texto">
+              <span class="codigo">20 productos</span>
+              <span class="subheading">Fertilizantes foliares</span>
+              <span class="texto-suave">Nutrición foliar, tratamiento de semillas y biológicos.</span>
+              <span class="boton boton--chico">Ver productos</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="categoria" href="inoculantes.html">
+            <img src="img/inoculantes.jpg" alt="" width="720" height="540" loading="lazy">
+            <span class="categoria-texto">
+              <span class="codigo">2 productos</span>
+              <span class="subheading">Inoculantes</span>
+              <span class="texto-suave">Bacterias que fijan nitrógeno, para soja y coinoculación.</span>
+              <span class="boton boton--chico">Ver productos</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="categoria" href="asesoramiento-tecnico.html">
+            <img src="img/asesoramiento.jpg" alt="" width="900" height="675" loading="lazy">
+            <span class="categoria-texto">
+              <span class="codigo">6 servicios</span>
+              <span class="subheading">Asesoramiento técnico</span>
+              <span class="texto-suave">Asesoría, soporte en el campo y agricultura de precisión.</span>
+              <span class="boton boton--chico">Ver servicios</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
 
-  <section class="seccion" id="productos">
+  <section class="seccion" id="destacados">
     <div class="contenedor">
-      <div class="encabezado">
-        <h2 class="heading-lg">Productos</h2>
-        <p class="body">Garantía de calidad para cada etapa del cultivo.</p>
+      <div class="encabezado encabezado--centro">
+        <h2 class="heading-lg">Productos destacados</h2>
+        <p class="body">Algunos de los productos que distribuimos, con su envase.</p>
       </div>
-      <div class="vitrina">
-        <a class="vitrina-item" href="fertilizantes-de-base.html">
-          <span class="codigo">8 productos</span>
-          <h3 class="subheading">Fertilizantes de base</h3>
-          <img src="img/fertilizantes-base.jpg" alt="" width="900" height="675" loading="lazy">
-          <p>Boratos, yeso agrícola, magnesio y mezclas a medida.</p>
-          <span class="enlace">Ver productos</span>
-        </a>
-        <a class="vitrina-item" href="fertilizantes-foliares.html">
-          <span class="codigo">20 productos</span>
-          <h3 class="subheading">Fertilizantes foliares</h3>
-          <img src="img/fertilizantes-foliares.jpg" alt="" width="900" height="675" loading="lazy">
-          <p>Nutrición foliar, tratamiento de semillas y biológicos.</p>
-          <span class="enlace">Ver productos</span>
-        </a>
-        <a class="vitrina-item" href="inoculantes.html">
-          <span class="codigo">2 productos</span>
-          <h3 class="subheading">Inoculantes</h3>
-          <img src="img/inoculantes.jpg" alt="" width="720" height="540" loading="lazy">
-          <p>Bacterias que fijan nitrógeno, para soja y coinoculación.</p>
-          <span class="enlace">Ver productos</span>
-        </a>
-        <a class="vitrina-item" href="asesoramiento-tecnico.html">
-          <span class="codigo">6 servicios</span>
-          <h3 class="subheading">Asesoramiento técnico</h3>
-          <img src="img/asesoramiento.jpg" alt="" width="900" height="675" loading="lazy">
-          <p>Asesoría, soporte en el campo y agricultura de precisión.</p>
-          <span class="enlace">Ver servicios</span>
-        </a>
-      </div>
+      <ul class="destacados">
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#acido-borico">
+            <img src="img/productos/acido-borico.jpg" alt="Bolsa de ácido bórico de Minera Santa Rita" width="600" height="600" loading="lazy">
+            <span class="codigo">Minera Santa Rita</span>
+            <span class="subheading">Ácido bórico</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#biozinc-nano">
+            <img src="img/productos/biozinc-nano.jpg" alt="Bidón de BioZinc Nano de Biosul" width="600" height="600" loading="lazy">
+            <span class="codigo">Biosul</span>
+            <span class="subheading">BioZinc Nano</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#s-cobre">
+            <img src="img/productos/s-cobre.jpg" alt="Bidón de S-Cobre de Biosul" width="600" height="600" loading="lazy">
+            <span class="codigo">Biosul</span>
+            <span class="subheading">S-Cobre</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#super-calcio">
+            <img src="img/productos/super-calcio.jpg" alt="Bidón de Super Calcio de Biosul" width="600" height="600" loading="lazy">
+            <span class="codigo">Biosul</span>
+            <span class="subheading">Super Calcio</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#bioraices-leg">
+            <img src="img/productos/bioraices-leg.jpg" alt="Frasco de BioRaíces Leg de Biosul" width="600" height="600" loading="lazy">
+            <span class="codigo">Biosul</span>
+            <span class="subheading">BioRaíces Leg</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#bio-full-nutri">
+            <img src="img/productos/bio-full-nutri.jpg" alt="Balde de Bio Full Nutri de Biosul" width="600" height="600" loading="lazy">
+            <span class="codigo">Biosul</span>
+            <span class="subheading">Bio Full Nutri</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="seccion seccion--amarilla" id="marcas">
     <div class="contenedor">
-      <div class="encabezado">
+      <div class="encabezado encabezado--centro">
         <h2 class="heading-lg">Marcas de alta calidad</h2>
         <p class="body">Desempeño y alto rendimiento en sus cultivos.</p>
       </div>
-      <ul class="tarjetas">
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-msr.png" alt="Minera Santa Rita" loading="lazy"></div>
-          <span class="codigo">Boratos</span>
-          <h3 class="subheading">Minera Santa Rita</h3>
-          <p>Trabajamos con ellos desde 2008. Por medio de ellos distribuimos en Paraguay su línea de boratos.</p>
+      <!-- Each card opens our own product page at that brand's products (Daniel, 29 Nov 2026), not the brand's site. -->
+      <ul class="marcas">
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-de-base.html#boratos">
+            <span class="marca-logo"><img src="img/marca-msr.png" alt="" width="116" height="100" loading="lazy"></span>
+            <span class="codigo">Boratos</span>
+            <span class="subheading">Minera Santa Rita</span>
+            <span class="texto-suave">Trabajamos con ellos desde 2008. Por medio de ellos distribuimos en Paraguay su línea de boratos.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-biosul.png" alt="Biosul Fertilizantes" loading="lazy"></div>
-          <span class="codigo">Foliares y biológicos</span>
-          <h3 class="subheading">Biosul Fertilizantes</h3>
-          <p>Industria brasileña fundada en 2003, pionera en extractos vegetales y aminoácidos para la nutrición vegetal.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-foliares.html#potasium-plus">
+            <span class="marca-logo"><img src="img/marca-biosul.png" alt="" width="138" height="160" loading="lazy"></span>
+            <span class="codigo">Foliares y biológicos</span>
+            <span class="subheading">Biosul Fertilizantes</span>
+            <span class="texto-suave">Industria brasileña fundada en 2003, pionera en extractos vegetales y aminoácidos para la nutrición vegetal.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-mugavero.png" alt="Mugavero" loading="lazy"></div>
-          <span class="codigo">Fertilizantes solubles</span>
-          <h3 class="subheading">Mugavero</h3>
-          <p>Fabricante italiano de fertilizantes desde 1959, de Sicilia, presente en más de 50 países.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-de-base.html#sop-mugavero">
+            <span class="marca-logo"><img src="img/marca-mugavero.png" alt="" width="141" height="143" loading="lazy"></span>
+            <span class="codigo">Fertilizantes solubles</span>
+            <span class="subheading">Mugavero</span>
+            <span class="texto-suave">Fabricante italiano de fertilizantes desde 1959, de Sicilia, presente en más de 50 países.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-asufrar.png" alt="Asufrar" loading="lazy"></div>
-          <span class="codigo">Yeso agrícola</span>
-          <h3 class="subheading">Asufrar</h3>
-          <p>Minerales para corregir y fertilizar suelos, con productos de alta calidad y pureza.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-de-base.html#calcio-y-azufre">
+            <span class="marca-logo"><img src="img/marca-asufrar.png" alt="" width="201" height="84" loading="lazy"></span>
+            <span class="codigo">Yeso agrícola</span>
+            <span class="subheading">Asufrar</span>
+            <span class="texto-suave">Minerales para corregir y fertilizar suelos, con productos de alta calidad y pureza.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-rhi.png" alt="RHI Magnesita" loading="lazy"></div>
-          <span class="codigo">Magnesio</span>
-          <h3 class="subheading">RHI Magnesita</h3>
-          <p>Óxido de magnesio de alta pureza, del líder mundial en la industria refractaria.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-de-base.html#oxido-de-magnesio">
+            <span class="marca-logo"><img src="img/marca-rhi.png" alt="" width="117" height="71" loading="lazy"></span>
+            <span class="codigo">Magnesio</span>
+            <span class="subheading">RHI Magnesita</span>
+            <span class="texto-suave">Óxido de magnesio de alta pureza, del líder mundial en la industria refractaria.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-forbio.png" alt="Forbio" loading="lazy"></div>
-          <span class="codigo">Inoculantes</span>
-          <h3 class="subheading">Forbio</h3>
-          <p>Inoculantes para leguminosas, control biológico de plagas y aditivos para semillas.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="inoculantes.html#forbio">
+            <span class="marca-logo"><img src="img/marca-forbio.png" alt="" width="247" height="160" loading="lazy"></span>
+            <span class="codigo">Inoculantes</span>
+            <span class="subheading">Forbio</span>
+            <span class="texto-suave">Inoculantes para leguminosas, control biológico de plagas y aditivos para semillas.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
-        <li class="tarjeta">
-          <div class="marca-logo"><img src="img/marca-biolatina.png" alt="Biolatina" loading="lazy"></div>
-          <span class="codigo">Calcio y potasio foliar</span>
-          <h3 class="subheading">Biolatina</h3>
-          <p>Frexus CH y Frexus DC con calcio, y Sulphurtec Potence KS60 con azufre y potasio.</p>
+        <li>
+          <a class="tarjeta tarjeta--marca" href="fertilizantes-foliares.html#sulphurtec-potence-ks60">
+            <span class="marca-logo"><img src="img/marca-biolatina.png" alt="" width="186" height="160" loading="lazy"></span>
+            <span class="codigo">Calcio y potasio foliar</span>
+            <span class="subheading">Biolatina</span>
+            <span class="texto-suave">Frexus CH y Frexus DC con calcio, y Sulphurtec Potence KS60 con azufre y potasio.</span>
+            <span class="enlace">Ver productos</span>
+          </a>
         </li>
       </ul>
     </div>
@@ -187,7 +277,7 @@
 
   <section class="seccion seccion--amarilla" id="videos">
     <div class="contenedor">
-      <div class="encabezado">
+      <div class="encabezado encabezado--centro">
         <h2 class="heading-lg">Lo que cuentan en el campo</h2>
         <p class="body">Productores e ingenieros muestran cómo les fue con nuestros productos. Los videos se abren en Instagram.</p>
       </div>
@@ -229,7 +319,7 @@
           </a>
         </li>
       </ul>
-      <a class="instagram-mas" href="https://www.instagram.com/tecnoagropy/reels/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Más videos en @tecnoagropy</a>
+      <p class="centro"><a class="instagram-mas" href="https://www.instagram.com/tecnoagropy/reels/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>Más videos en @tecnoagropy</a></p>
     </div>
   </section>
 

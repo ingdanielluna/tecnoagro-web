@@ -14,6 +14,10 @@ Plain static site: HTML and CSS, no framework, no build step.
 
 Open the folder in VS Code, right-click `site/index.html` → **Show Preview** (Live Preview extension).
 
+## Changing the styles
+
+Every page links the stylesheet as `css/site.css?v=<date>`. GitHub Pages lets browsers keep a file for 10 minutes, so after a push a recent visitor could get the new HTML with the old CSS. When `site/css/site.css` changes, change the `?v=` date in all six pages (find and replace across `site/`) in the same commit, so browsers fetch the new file at once.
+
 ## Hosting
 
 GitHub Pages, published by the workflow in `.github/workflows/publicar-sitio.yml` (Settings > Pages > Source: GitHub Actions).
