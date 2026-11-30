@@ -9,7 +9,8 @@
   listing and to directions: no Google embed, so no Google script or cookies here either.
   The hero plays a short self-hosted video loop (video/portada-cosecha-*.mp4) over the still photo; phones get
   the smaller file, and visitors who ask for reduced motion get only the photo. Its pause button is the site's
-  only script (js/video-portada.js, approved by Daniel on 29 Nov 2026).
+  script is js/video-portada.js (approved by Daniel on 29 Nov 2026). The featured-products arrows run on
+  js/destacados.js (approved by Daniel on 30 Nov 2026).
   Writes nothing: static page, no forms.
 -->
 <meta charset="utf-8">
@@ -19,7 +20,7 @@
 <link rel="icon" href="img/logo-tecnoagro.png">
 <link rel="preload" href="fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2026-11-29e">
+<link rel="stylesheet" href="css/site.css?v=2026-11-30a">
 </head>
 <body>
 
@@ -187,56 +188,93 @@
     </div>
   </section>
 
+  <!-- Featured products: a carousel of our ten best sellers by invoiced amount in Versat, Jan 2025 to Nov 2026
+       (Yeso agrícola laminado counted with YesoUp, Bio Spray Basic with Super). The cards keep that order loosely,
+       alternating photo and logo cards so the first view is not a row of logos. Review the list each season.
+       The list scrolls sideways with scroll-snap (swipe, trackpad or the scrollbar). The arrows are shown and run by
+       js/destacados.js; without it they stay hidden and the list still scrolls. -->
   <section class="seccion" id="destacados">
     <div class="contenedor">
       <div class="encabezado encabezado--centro">
         <h2 class="heading-lg">Productos destacados</h2>
-        <p class="body">Algunos de los productos que distribuimos, con su envase.</p>
+        <p class="body">Los más elegidos por nuestros clientes.</p>
       </div>
-      <ul class="destacados">
+      <div class="carrusel">
+        <button class="carrusel-flecha carrusel-flecha--anterior" type="button" aria-label="Productos anteriores" aria-controls="lista-destacados" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="carrusel-flecha carrusel-flecha--siguiente" type="button" aria-label="Más productos" aria-controls="lista-destacados" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <ul class="destacados" id="lista-destacados" aria-label="Productos destacados">
         <li>
           <a class="destacado" href="fertilizantes-foliares.html#acido-borico">
-            <img src="img/productos/acido-borico.jpg" alt="Bolsa de ácido bórico de Minera Santa Rita" width="600" height="600" loading="lazy">
+            <span class="destacado-foto"><img src="img/productos/acido-borico.jpg" alt="Bolsa de ácido bórico de Minera Santa Rita" width="600" height="600" loading="lazy"></span>
             <span class="codigo">Minera Santa Rita</span>
             <span class="subheading">Ácido bórico</span>
           </a>
         </li>
         <li>
-          <a class="destacado" href="fertilizantes-foliares.html#biozinc-nano">
-            <img src="img/productos/biozinc-nano.jpg" alt="Bidón de BioZinc Nano de Biosul" width="600" height="600" loading="lazy">
-            <span class="codigo">Biosul</span>
-            <span class="subheading">BioZinc Nano</span>
-          </a>
-        </li>
-        <li>
-          <a class="destacado" href="fertilizantes-foliares.html#s-cobre">
-            <img src="img/productos/s-cobre.jpg" alt="Bidón de S-Cobre de Biosul" width="600" height="600" loading="lazy">
-            <span class="codigo">Biosul</span>
-            <span class="subheading">S-Cobre</span>
-          </a>
-        </li>
-        <li>
-          <a class="destacado" href="fertilizantes-foliares.html#super-calcio">
-            <img src="img/productos/super-calcio.jpg" alt="Bidón de Super Calcio de Biosul" width="600" height="600" loading="lazy">
-            <span class="codigo">Biosul</span>
-            <span class="subheading">Super Calcio</span>
+          <a class="destacado" href="fertilizantes-de-base.html#yesoup">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/logo-tecnoagro.png" alt="" width="256" height="224" loading="lazy"></span>
+            <span class="codigo">Yeso agrícola</span>
+            <span class="subheading">YesoUp</span>
           </a>
         </li>
         <li>
           <a class="destacado" href="fertilizantes-foliares.html#bioraices-leg">
-            <img src="img/productos/bioraices-leg.jpg" alt="Frasco de BioRaíces Leg de Biosul" width="600" height="600" loading="lazy">
+            <span class="destacado-foto"><img src="img/productos/bioraices-leg.jpg" alt="Frasco de BioRaíces Leg de Biosul" width="600" height="600" loading="lazy"></span>
             <span class="codigo">Biosul</span>
             <span class="subheading">BioRaíces Leg</span>
           </a>
         </li>
         <li>
-          <a class="destacado" href="fertilizantes-foliares.html#bio-full-nutri">
-            <img src="img/productos/bio-full-nutri.jpg" alt="Balde de Bio Full Nutri de Biosul" width="600" height="600" loading="lazy">
+          <a class="destacado" href="fertilizantes-foliares.html#veluz">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/marca-biosul.png" alt="" width="138" height="160" loading="lazy"></span>
             <span class="codigo">Biosul</span>
-            <span class="subheading">Bio Full Nutri</span>
+            <span class="subheading">Veluz</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#bio-spray">
+            <span class="destacado-foto"><img src="img/productos/bio-spray.jpg" alt="Frascos de Bio Spray Basic y Bio Spray Super de Biosul" width="600" height="600" loading="lazy"></span>
+            <span class="codigo">Biosul</span>
+            <span class="subheading">Bio Spray</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-de-base.html#boro-15">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/logo-tecnoagro.png" alt="" width="256" height="224" loading="lazy"></span>
+            <span class="codigo">Boratos Tecno Agro</span>
+            <span class="subheading">Boro 15</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#s-cobre">
+            <span class="destacado-foto"><img src="img/productos/s-cobre.jpg" alt="Bidón de S-Cobre de Biosul" width="600" height="600" loading="lazy"></span>
+            <span class="codigo">Biosul</span>
+            <span class="subheading">S-Cobre</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-de-base.html#boro-10">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/logo-tecnoagro.png" alt="" width="256" height="224" loading="lazy"></span>
+            <span class="codigo">Boratos Tecno Agro</span>
+            <span class="subheading">Boro 10</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#boro-21">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/logo-tecnoagro.png" alt="" width="256" height="224" loading="lazy"></span>
+            <span class="codigo">Boratos Tecno Agro</span>
+            <span class="subheading">Boro 21</span>
+          </a>
+        </li>
+        <li>
+          <a class="destacado" href="fertilizantes-foliares.html#citrotec">
+            <span class="destacado-foto destacado-foto--logo"><img src="img/marca-biosul.png" alt="" width="138" height="160" loading="lazy"></span>
+            <span class="codigo">Biosul</span>
+            <span class="subheading">Citrotec</span>
           </a>
         </li>
       </ul>
+      </div>
     </div>
   </section>
 
@@ -465,5 +503,6 @@
 
 <script src="js/video-portada.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/destacados.js" defer></script>
 </body>
 </html>

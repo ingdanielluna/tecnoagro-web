@@ -209,12 +209,31 @@ h1, h2, h3, p { margin: 0; }
 .seccion--verde .categoria:focus-visible { outline-color: var(--amarillo); }
 
 /* Featured products: the real packshots, square tiles, centred captions. */
-.destacados { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
-.destacado { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-decoration: none; }
-.destacado img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio); margin-bottom: 6px; }
+/* Featured products: a sideways carousel with no script. The list scrolls on its own and snaps card by card;
+   about 4.5 cards show on a computer, so the half card at the edge says "there is more". The scrollbar stays
+   visible in brand colours as the position indicator. */
+.destacados { --visibles: 4.5; --separacion: 20px; display: flex; gap: var(--separacion); list-style: none; margin: 0; padding: 0 0 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: thin; scrollbar-color: var(--verde) var(--verde-claro); }
+.destacados li { flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--separacion)) / var(--visibles)); scroll-snap-align: start; }
+.destacado { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; text-align: center; text-decoration: none; }
+.destacado-foto { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; border-radius: var(--radio); overflow: hidden; background: var(--blanco); }
+.destacado-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* No product photo yet: the brand logo on white with room around it, as on the product pages (manual: clear area). */
+.destacado-foto--logo { display: grid; place-items: center; border: 2px solid var(--verde-claro); }
+.destacado-foto--logo img { width: auto; height: auto; max-width: 55%; max-height: 45%; object-fit: contain; }
 .destacado .codigo { align-self: center; }
 .destacado .subheading { font-size: 19px; }
 .destacado:hover .subheading { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+/* Arrows: real buttons, shown and run by js/destacados.js (hidden without it). They sit astride the list's edges at
+   the middle of the photo row: half a card width down, since the photos are square. */
+.carrusel { position: relative; }
+.carrusel-flecha { position: absolute; top: calc(var(--mitad-foto, 120px) - 24px); /* --mitad-foto: half the photo height, set by the script */ z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--amarillo); color: var(--marron); cursor: pointer; box-shadow: 0 0 0 4px var(--blanco); transition: opacity .2s; }
+.carrusel-flecha[hidden] { display: none; }
+.carrusel-flecha:hover { filter: brightness(.95); }
+.carrusel-flecha:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+.carrusel-flecha:disabled { opacity: 0; pointer-events: none; }
+.carrusel-flecha svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel-flecha--anterior { left: -24px; }
+.carrusel-flecha--siguiente { right: -24px; }
 
 /* Cards: white with a green outline, like the company's signs (manual, p. 21) */
 /* Brands: equal cards in rows that wrap and stay centred, so seven cards read 4 + 3, not 4 + 3 hanging left.
@@ -359,7 +378,7 @@ h1, h2, h3, p { margin: 0; }
   .cabecera .contenedor { gap: 12px; }
   .cabecera .boton { margin-left: auto; }
   .categorias { grid-template-columns: 1fr 1fr; }
-  .destacados { grid-template-columns: repeat(3, 1fr); }
+  .destacados { --visibles: 3.4; }
   .marcas li { flex-basis: calc((100% - 20px) / 2); }
   .videos { grid-template-columns: 1fr 1fr; }
   .grupo { grid-template-columns: 1fr; gap: 24px; }
@@ -379,7 +398,8 @@ h1, h2, h3, p { margin: 0; }
   .portada-foto { order: -1; }
   .categorias, .servicios, .galeria, .pie-columnas, .videos { grid-template-columns: 1fr; }
   .categoria img { aspect-ratio: 16 / 9; }
-  .destacados { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .destacados { --visibles: 1.8; --separacion: 16px; }
+  .carrusel-flecha { display: none; } /* phones swipe */
   .destacado .subheading { font-size: 17px; }
   .marcas li { flex-basis: 100%; }
   .portada-inicio { align-items: end; min-height: 560px; }
