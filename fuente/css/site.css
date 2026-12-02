@@ -48,6 +48,21 @@
   --seccion: clamp(64px, 9vw, 96px);
 }
 
+/* Chinese pages: TeX Gyre Heros has no Chinese characters, so those come from the device's own Chinese font
+   (nothing to download; a Chinese web font weighs megabytes). Latin letters and digits stay in Helvetica, as the
+   manual asks. Simplified and traditional use different fonts, because some characters are drawn differently. */
+html:lang(zh-Hans) {
+  --titulos: "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --helvetica: var(--titulos);
+}
+html:lang(zh-Hant) {
+  --titulos: "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  --helvetica: var(--titulos);
+}
+/* Chinese headings are not tightened like Latin ones, and need a little more line height. */
+:lang(zh) :is(.display, .heading-lg, .subheading, .codigo) { letter-spacing: 0; }
+:lang(zh) .display { line-height: 1.2; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
 body { margin: 0; font-family: var(--helvetica); font-size: 17px; line-height: 1.55; color: var(--texto); background: var(--blanco); }
@@ -111,6 +126,21 @@ h1, h2, h3, p { margin: 0; }
 .aviso { background: var(--amarillo); color: var(--marron); font: 700 14px/1.3 var(--helvetica); }
 .aviso .contenedor { min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 20px; text-align: center; }
 .aviso a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Language menu in the top bar (written into every page by tools/construir.py). Names are in their own language
+   and there are no flags: a language is not a country. The list opens over the header. */
+.aviso .contenedor { position: relative; }
+/* No transform here: it would put the open list in a layer below the sticky header. */
+.idioma { position: absolute; right: 0; top: 0; bottom: 0; z-index: 30; display: flex; align-items: center; }
+.idioma summary { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: var(--pildora); list-style: none; cursor: pointer; user-select: none; }
+.idioma summary::-webkit-details-marker { display: none; }
+.idioma summary::after { content: ""; margin-top: 4px; border: 5px solid transparent; border-top-color: currentColor; }
+.idioma summary:hover, .idioma[open] summary { background: rgba(79, 31, 38, .1); }
+.idioma summary .icono { width: 18px; height: 18px; vertical-align: 0; }
+.idioma-lista { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 190px; margin: 0; padding: 6px; list-style: none; text-align: left; background: var(--blanco); border: 2px solid var(--verde); border-radius: 12px; }
+.idioma-lista a { display: block; padding: 10px 12px; border-radius: 8px; font: 700 16px/1.2 var(--helvetica); color: var(--marron); text-decoration: none; }
+.idioma-lista a:hover { background: var(--amarillo-claro); }
+.idioma-lista a[aria-current="true"] { background: var(--verde-claro); }
 
 /* Header: main logo on white, at least 15 mm high */
 .cabecera { position: sticky; top: 0; z-index: 10; background: var(--blanco); box-shadow: 0 1px 0 var(--verde-claro); }
@@ -386,6 +416,8 @@ h1, h2, h3, p { margin: 0; }
   .pie-columnas { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
+  .aviso .contenedor { justify-content: space-between; text-align: left; }
+  .idioma { position: static; }
   body { font-size: 16px; }
   .marca span, .aviso .opcional { display: none; }
   .marca img { height: 60px; }

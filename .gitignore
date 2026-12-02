@@ -15,3 +15,6 @@ Claude outputs/
 
 # Private project notes (prices, deadlines, suppliers, email setup): kept on this PC only, never published
 docs/
+
+# The built site: tools/construir.py writes it from fuente/; GitHub builds its own copy to publish
+publicar/

@@ -1,4 +1,5 @@
-# Publishes the site/ folder to GitHub Pages on every push to main.
+# Builds the site from fuente/ in every language (tools/construir.py) and publishes it to GitHub Pages
+# on every push to main. If the build finds an untranslated text, it fails and nothing is published.
 # Repository Settings > Pages > Source must be set to "GitHub Actions".
 name: Publish site
 
@@ -25,9 +26,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      # Python comes with the runner; the script uses the standard library only. base_url is the published
+      # address (the github.io one today, the domain once it is set), used for the language links.
+      - name: Build the site in every language
+        run: python3 tools/construir.py --url "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: publicar
       - id: deployment
         uses: actions/deploy-pages@v4

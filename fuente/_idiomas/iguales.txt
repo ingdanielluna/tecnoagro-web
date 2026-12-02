@@ -1,0 +1,51 @@
+# Texts written the same in every language: brand and product names, chemical formulas, the address.
+# One per line. A Spanish text that is not here and not in a language file stops the build.
+Aminophito Bio 30
+Asufrar
+Azo Bio Max
+Bio Full Nutri
+Bio Protect
+Bio Raíces
+Bio Spray
+BioRaíces Leg
+BioZinc Nano
+Biolatina
+Biosul
+Biosul Fertilizantes
+Boro 10
+Boro 15
+Boro 21
+Citrotec
+Dominus TS
+Forbio
+Frexus CH Fert
+Frexus DC Fert
+LinkedIn
+Minera Santa Rita
+Mugasol 20.20.20 + TE
+Mugavero
+Nitro Bio Full
+Potasium Plus
+RHI Magnesita
+S-Cobre
+SOP Mugavero
+Sulphurtec Potence KS60
+Super Calcio
+Tecno Agro
+Tecno Agro S.R.L.
+Veluz
+WhatsApp
+YesoUp
+tecnoagropy
+© 2026 Tecno Agro S.R.L.
+Ruta 6
+Ruta 6, km 45, María Auxiliadora
+Ruta 6, km 45, María Auxiliadora, Itapúa
+Al₂O₃
+B₂O₃
+CaO
+Fe₂O₃
+K₂O
+MgO
+Na₂B₁₀O₁₆·8H₂O
+SiO₂
