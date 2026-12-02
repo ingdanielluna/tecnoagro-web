@@ -52,15 +52,17 @@ class Language:
     native_name: str
     short_name: str
     switcher_label: str
+    flag: str  # fuente/img/banderas/<flag>.svg, shown in the language menu (Daniel, 2 Dec 2026)
+    share_locale: str  # og:locale for link previews; Open Graph wants language_TERRITORY with an underscore
 
 
-SPANISH = Language("es", "", "es", "Español", "ES", "Idioma")
+SPANISH = Language("es", "", "es", "Español", "ES", "Idioma", "es", "es_PY")
 LANGUAGES = [
     SPANISH,
-    Language("en", "en", "en", "English", "EN", "Language"),
-    Language("pt", "pt", "pt-BR", "Português", "PT", "Idioma"),
-    Language("zh-hans", "zh-hans", "zh-Hans", "简体中文", "简体", "语言"),
-    Language("zh-hant", "zh-hant", "zh-Hant", "繁體中文", "繁體", "語言"),
+    Language("en", "en", "en", "English", "EN", "Language", "gb", "en_US"),
+    Language("pt", "pt", "pt-BR", "Português", "PT", "Idioma", "br", "pt_BR"),
+    Language("zh-hans", "zh-hans", "zh-Hans", "简体中文", "简体", "语言", "cn", "zh_CN"),
+    Language("zh-hant", "zh-hant", "zh-Hant", "繁體中文", "繁體", "語言", "tw", "zh_TW"),
 ]
 # Visitors whose browser language is none of the above get English (Daniel, 2 Dec 2026), so it is also x-default.
 FALLBACK_LANGUAGE_CODE = "en"
@@ -79,6 +81,17 @@ SPANISH_ONLY_PAGES = ["trabaja-con-nosotros.html"]
 INCLUDE_PATTERN = re.compile(r"<!-- incluir: ([a-z-]+) -->")
 SWITCHER_MARKER = "<!-- selector-idioma -->"
 HOME_LINK_VARIABLE = "{{inicio}}"
+
+# The picture shown when a page is shared on WhatsApp, Facebook, LinkedIn or X: fuente/img/compartir-<code>.jpg,
+# one per language, 1200 x 630 (the size those apps crop to). Kept under 300 KB, as WhatsApp drops larger ones.
+SHARE_IMAGE_WIDTH = 1200
+SHARE_IMAGE_HEIGHT = 630
+TITLE_PATTERN = re.compile(r"<title>(.*?)</title>", re.DOTALL)
+DESCRIPTION_PATTERN = re.compile(r'<meta name="description" content="([^"]*)">')
+
+# Elements whose content is code, not text. <title> and <textarea> are not here: recent Python versions also flag
+# them in cdata_elem, but their content is text a person reads.
+CODE_ELEMENTS = ("script", "style")
 
 # Attributes whose value is text a person reads or hears.
 TRANSLATABLE_ATTRIBUTES = ("alt", "aria-label", "title", "placeholder", "data-etiqueta-reproducir")
@@ -215,7 +228,7 @@ class PageReader(HTMLParser):
         self.tags.append(StartTag(start, start + len(raw_tag), tag, attrs))
 
     def handle_data(self, data: str) -> None:
-        if self.cdata_elem:  # inside <script> or <style>: code, not text
+        if self.cdata_elem in CODE_ELEMENTS:
             return
         start = self._offset()
         next_tag = self.page_html.find("<", start)
@@ -350,6 +363,12 @@ def relative_link(from_language: Language, to_path: str) -> str:
     return ("../" if from_language.folder else "") + to_path
 
 
+def flag_image(current: Language, language: Language) -> str:
+    """A small flag for a language; decorative, since the language name is written next to it."""
+    source = relative_link(current, f"img/banderas/{language.flag}.svg")
+    return f'<img class="bandera" src="{source}" alt="" width="20" height="15">'
+
+
 def language_switcher(page_name: str, current: Language) -> str:
     """The language menu in the top bar: the same page in each language (the home page where a page is Spanish only)."""
     items = []
@@ -359,20 +378,56 @@ def language_switcher(page_name: str, current: Language) -> str:
         current_mark = ' aria-current="true"' if language == current else ""
         items.append(
             f'          <li><a href="{relative_link(current, target)}" hreflang="{language.html_lang}" '
-            f'lang="{language.html_lang}" data-idioma="{language.code}"{current_mark}>{language.native_name}</a></li>'
+            f'lang="{language.html_lang}" data-idioma="{language.code}"{current_mark}>'
+            f'{flag_image(current, language)}{language.native_name}</a></li>'
         )
     item_lines = "\n".join(items)
     return (
         f'<details class="idioma">\n'
         f'      <summary aria-label="{current.switcher_label}: {current.native_name}">'
-        f'<svg class="icono" aria-hidden="true"><use href="#i-idioma"/></svg>{current.short_name}</summary>\n'
+        f'{flag_image(current, current)}{current.short_name}</summary>\n'
         f'      <ul class="idioma-lista">\n{item_lines}\n      </ul>\n'
         f'    </details>'
     )
 
 
-def head_additions(page_name: str, current: Language, site_url: str) -> str:
-    """Language links for search engines, and the script that remembers and suggests the language."""
+def share_tags(page_html: str, page_name: str, current: Language, site_url: str) -> list[str]:
+    """Open Graph tags: the card (picture, title, text) that WhatsApp, Facebook, LinkedIn and X show for a shared link.
+
+    The title and text are the page's own <title> and meta description, already in the page's language.
+    The addresses must be absolute, as those apps read the tags without knowing the page's address.
+    """
+    title_match = TITLE_PATTERN.search(page_html)
+    description_match = DESCRIPTION_PATTERN.search(page_html)
+    if title_match is None or description_match is None:
+        raise BuildError(f"{page_name} ({current.code}): the share card needs a <title> and a meta description.")
+    title = html.escape(html.unescape(title_match.group(1).strip()))
+    description = description_match.group(1)  # an attribute value already, so already escaped
+    page_address = site_url + page_path(page_name, current)
+    image_address = f"{site_url}img/compartir-{current.code}.jpg"
+
+    properties = [
+        ("og:type", "website"),
+        ("og:site_name", "Tecno Agro S.R.L."),
+        ("og:title", title),
+        ("og:description", description),
+        ("og:url", page_address),
+        ("og:image", image_address),
+        ("og:image:width", str(SHARE_IMAGE_WIDTH)),
+        ("og:image:height", str(SHARE_IMAGE_HEIGHT)),
+        ("og:locale", current.share_locale),
+    ]
+    if page_name in TRANSLATED_PAGES:
+        other_languages = [language for language in LANGUAGES if language != current]
+        properties.extend(("og:locale:alternate", language.share_locale) for language in other_languages)
+
+    lines = [f'<meta property="{name}" content="{value}">' for name, value in properties]
+    lines.append('<meta name="twitter:card" content="summary_large_image">')  # X: the large picture, not a thumbnail
+    return lines
+
+
+def head_additions(page_html: str, page_name: str, current: Language, site_url: str) -> str:
+    """Language links for search engines, the share card, and the script that remembers and suggests the language."""
     lines = []
     if page_name in TRANSLATED_PAGES:
         for language in LANGUAGES:
@@ -381,6 +436,7 @@ def head_additions(page_name: str, current: Language, site_url: str) -> str:
             )
         fallback = next(language for language in LANGUAGES if language.code == FALLBACK_LANGUAGE_CODE)
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{site_url}{page_path(page_name, fallback)}">')
+    lines.extend(share_tags(page_html, page_name, current, site_url))
     lines.append(f'<script src="{relative_link(current, "js/idioma.js")}"></script>')
     return "\n".join(lines) + "\n"
 
@@ -389,7 +445,8 @@ def finish_page(page_html: str, page_name: str, language: Language, site_url: st
     if SWITCHER_MARKER not in page_html:
         raise BuildError(f"{page_name}: the top bar has no {SWITCHER_MARKER} for the language menu.")
     with_switcher = page_html.replace(SWITCHER_MARKER, language_switcher(page_name, language))
-    return with_switcher.replace("</head>", head_additions(page_name, language, site_url) + "</head>", 1)
+    additions = head_additions(with_switcher, page_name, language, site_url)
+    return with_switcher.replace("</head>", additions + "</head>", 1)
 
 
 def copy_shared_files(output_folder: Path) -> None:

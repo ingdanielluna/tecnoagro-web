@@ -40,6 +40,13 @@ they are.
   and Guaraní stay in Spanish; any other language gets English. A language picked in the menu is remembered.
 - The Chinese translations need a review by a native reader before they are relied on.
 
+## Link previews
+
+When a page is shared on WhatsApp, Facebook, LinkedIn or X, the app shows a card with a picture and the page's own
+title and description, in the page's language. The build writes the tags for it. The pictures are
+`fuente/img/compartir-<language>.jpg`, 1200 x 630 and under 300 KB. WhatsApp keeps an old preview for a while, so
+a change can take days to show on a link already shared; Facebook's Sharing Debugger refreshes it at once.
+
 ## Changing the styles
 
 Every page links the stylesheet as `css/site.css?v=<date>`. GitHub Pages lets browsers keep a file for 10 minutes, so

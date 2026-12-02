@@ -136,9 +136,10 @@ h1, h2, h3, p { margin: 0; }
 .idioma summary::-webkit-details-marker { display: none; }
 .idioma summary::after { content: ""; margin-top: 4px; border: 5px solid transparent; border-top-color: currentColor; }
 .idioma summary:hover, .idioma[open] summary { background: rgba(79, 31, 38, .1); }
-.idioma summary .icono { width: 18px; height: 18px; vertical-align: 0; }
+/* Flags are small pictures, not emoji: Windows shows emoji flags as letters. They sit beside the language name. */
+.idioma .bandera { width: 20px; height: 15px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(79, 31, 38, .2); }
 .idioma-lista { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 190px; margin: 0; padding: 6px; list-style: none; text-align: left; background: var(--blanco); border: 2px solid var(--verde); border-radius: 12px; }
-.idioma-lista a { display: block; padding: 10px 12px; border-radius: 8px; font: 700 16px/1.2 var(--helvetica); color: var(--marron); text-decoration: none; }
+.idioma-lista a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font: 700 16px/1.2 var(--helvetica); color: var(--marron); text-decoration: none; }
 .idioma-lista a:hover { background: var(--amarillo-claro); }
 .idioma-lista a[aria-current="true"] { background: var(--verde-claro); }
 
